@@ -1,0 +1,18 @@
+include:
+  - https://cnb.cool/cnb/plugins/market/-/blob/main/hub.docker.com.yml
+  - https://cnb.cool/cnb/plugins/market/-/blob/main/.pipeline-for-plugins.yml
+
+$:
+  vscode:
+    - services:
+        - docker
+        - vscode
+      docker:
+        # 直接沿用以前的默认镜像
+        build: .ide/Dockerfile
+        volumes:
+          - node_modules
+      stages:
+        - name: install
+          script: npm install
+      
